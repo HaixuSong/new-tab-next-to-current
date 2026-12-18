@@ -5,6 +5,25 @@ const RETRY_DELAY_MS = 60;
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
+// The extension's own shortcut (Option/Alt+T by default). Chrome inserts the tab straight into
+// place, like "New tab to the right", so the tab strip never scrolls to the end and back.
+chrome.commands.onCommand.addListener(async (command, tab) => {
+  if (command !== "open-new-tab-next-to-current") return;
+  const current = tab ?? (await chrome.tabs.query({ active: true, lastFocusedWindow: true }))[0];
+  if (!current) {
+    await chrome.tabs.create({});
+    return;
+  }
+  const created = await chrome.tabs.create({
+    windowId: current.windowId,
+    index: current.index + 1,
+    openerTabId: current.id,
+  });
+  // Like "New tab to the right", keep it in the current tab's group.
+  if (current.groupId > -1) await chrome.tabs.group({ groupId: current.groupId, tabIds: created.id });
+});
+
+// Cmd/Ctrl+T and the + button: Chrome has already added the tab at the end; move it next to yours.
 chrome.tabs.onCreated.addListener(async (created) => {
   if (!isBlankNewTab(created)) return;
 
