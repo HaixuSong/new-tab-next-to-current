@@ -4,7 +4,8 @@
   "scripts": {
     "test": "node --test",
     "assets": "./scripts/render-assets.sh",
-    "package": "rm -rf dist && mkdir -p dist && zip -r -X dist/new-tab-next-to-current.zip manifest.json background.js placement.js icons/icon16.png icons/icon48.png icons/icon128.png"
+    "package": "rm -rf dist && mkdir -p dist && zip -r -X dist/new-tab-next-to-current.zip manifest.json background.js placement.js icons/icon16.png icons/icon48.png icons/icon128.png",
+    "webstore": "node scripts/webstore.mjs"
   },
   "name": "new-tab-next-to-current"
 }
