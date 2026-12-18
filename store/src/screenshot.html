@@ -1,0 +1,30 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0}
+body{width:1280px;height:800px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#F5F6FB;color:#1E1B4B;padding:0 96px;display:flex;flex-direction:column;justify-content:center}
+h1{font-size:46px;font-weight:700;letter-spacing:-0.5px}
+p.sub{font-size:22px;color:#4B5563;margin-top:14px}
+.row{margin-top:64px}
+.foot{margin-top:72px;font-size:18px;color:#6B7280}
+.label{font-size:18px;font-weight:600;text-transform:uppercase;letter-spacing:1.5px;color:#6B7280;margin-bottom:14px}
+.label.good{color:#4338CA}
+.strip{display:flex;align-items:flex-end;gap:6px;background:#DDE1EA;border-radius:14px;padding:12px 14px 0;height:70px}
+.tab{width:150px;height:52px;border-radius:12px 12px 0 0;background:#C9CEDA;display:flex;align-items:center;padding:0 18px;font-size:19px;color:#374151;gap:10px}
+.tab .dot{width:16px;height:16px;border-radius:4px;background:#9CA3AF;flex:none}
+.tab.active{background:#fff;color:#111827;font-weight:600}
+.tab.active .dot{background:#6366F1}
+.tab.new{background:#4F46E5;color:#fff;font-weight:600;box-shadow:0 6px 18px rgba(79,70,229,.35)}
+.tab.new .dot{background:#fff;opacity:.85}
+.spacer{flex:1}
+.note{font-size:18px;color:#6B7280;margin-top:12px}
+.note b{color:#B91C1C}.note.good b{color:#4338CA}
+</style></head><body>
+<h1>Cmd+T opens the new tab right next to yours</h1>
+<p class="sub">No more hunting for it at the far end of a crowded tab strip.</p>
+<div class="row"><div class="label">Without the extension</div>
+<div class="strip"><div class="tab"><span class="dot"></span>Docs</div><div class="tab active"><span class="dot"></span>Mail</div><div class="tab"><span class="dot"></span>Calendar</div><div class="tab"><span class="dot"></span>Notes</div><div class="tab"><span class="dot"></span>Music</div><div class="spacer"></div><div class="tab new"><span class="dot"></span>New Tab</div></div>
+<div class="note">You are on <b>Mail</b> and the new tab lands <b>at the very end</b>.</div></div>
+<div class="row"><div class="label good">With New Tab Next to Current</div>
+<div class="strip"><div class="tab"><span class="dot"></span>Docs</div><div class="tab"><span class="dot"></span>Mail</div><div class="tab new"><span class="dot"></span>New Tab</div><div class="tab"><span class="dot"></span>Calendar</div><div class="tab"><span class="dot"></span>Notes</div><div class="tab"><span class="dot"></span>Music</div></div>
+<div class="note good">The new tab opens <b>right after Mail</b>. Works for Cmd/Ctrl+T and the + button.</div></div>
+<div class="foot">Free and open source &middot; No data collected &middot; One permission: tabs</div>
+</body></html>
