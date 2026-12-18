@@ -1,7 +1,8 @@
-// Chrome Web Store API v2 helper: `node scripts/webstore.mjs status | upload | publish`.
+// Chrome Web Store API v2 helper: `node scripts/webstore.mjs status | upload | publish | cancel`.
 //   status   prints the live version and any submission under review (read-only)
 //   upload   uploads dist/new-tab-next-to-current.zip as a draft (run `npm run package` first)
 //   publish  submits the draft for review; it goes live automatically once approved
+//   cancel   withdraws the submission that is under review (the draft stays)
 // Needs CWS_CLIENT_ID, CWS_CLIENT_SECRET, CWS_REFRESH_TOKEN and CWS_PUBLISHER_ID in the environment
 // (see https://developer.chrome.com/docs/webstore/using-api). Never prints the credentials.
 import { readFile } from "node:fs/promises";
@@ -12,8 +13,8 @@ const ZIP = new URL("../dist/new-tab-next-to-current.zip", import.meta.url);
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 const command = process.argv[2];
-if (!["status", "upload", "publish"].includes(command)) {
-  console.error("Usage: node scripts/webstore.mjs status|upload|publish");
+if (!["status", "upload", "publish", "cancel"].includes(command)) {
+  console.error("Usage: node scripts/webstore.mjs status|upload|publish|cancel");
   process.exit(2);
 }
 const missing = ["CWS_CLIENT_ID", "CWS_CLIENT_SECRET", "CWS_REFRESH_TOKEN", "CWS_PUBLISHER_ID"].filter(
@@ -77,6 +78,9 @@ try {
     }
     if (body.uploadState !== "SUCCEEDED") throw new Error(`upload ended as ${body.uploadState}`);
     console.log(`Uploaded version ${body.crxVersion ?? "(processing)"} as a draft.`);
+  } else if (command === "cancel") {
+    await request(`${API}/v2/${item}:cancelSubmission`, { method: "POST", headers: auth });
+    console.log(`Cancelled. Now: ${JSON.stringify(await status(auth))}`);
   } else {
     const body = await request(`${API}/v2/${item}:publish`, { method: "POST", headers: auth });
     console.log(`Submitted: ${body.state}`);

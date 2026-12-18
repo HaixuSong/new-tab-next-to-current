@@ -44,7 +44,7 @@ No build step; the extension is plain JavaScript (Chrome 121+).
 npm test          # unit tests for the placement rules (Node 20+)
 npm run package   # zip for the Chrome Web Store -> dist/
 npm run assets    # re-render icons and store images with headless Chrome (macOS)
-npm run webstore -- status   # Chrome Web Store API: status | upload | publish (needs CWS_* env vars)
+npm run webstore -- status   # Chrome Web Store API: status | upload | publish | cancel (needs CWS_* env vars)
 ```
 
 - `background.js`: opens the tab in place from the shortcut, moves Chrome's new tabs next to yours, and opens the shortcuts page on first install.
