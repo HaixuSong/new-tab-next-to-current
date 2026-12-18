@@ -5,6 +5,14 @@ const RETRY_DELAY_MS = 60;
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
+// Only the user can give Cmd/Ctrl+T to an extension, so on first install (not updates) open the
+// shortcuts page, where this extension's entry says to set it to Cmd/Ctrl+T.
+chrome.runtime.onInstalled.addListener(({ reason }) => {
+  if (reason === chrome.runtime.OnInstalledReason.INSTALL) {
+    chrome.tabs.create({ url: "chrome://extensions/shortcuts" });
+  }
+});
+
 // The extension's own shortcut: Option/Alt+T by default, or Cmd/Ctrl+T once the user assigns it at
 // chrome://extensions/shortcuts (it then replaces Chrome's own). Chrome inserts the tab straight into
 // place, like "New tab to the right", so the tab strip never scrolls to the end and back.

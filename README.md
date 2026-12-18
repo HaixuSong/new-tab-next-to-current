@@ -13,10 +13,7 @@ Free, open source, no ads, no tracking: about 70 lines of code that do one thing
 - **Chrome Web Store:** coming soon.
 - **From source:** clone this repo, open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked**, and pick the repo folder.
 
-Then give Cmd+T to the extension (recommended, takes 10 seconds):
-
-1. Open `chrome://extensions/shortcuts`.
-2. Under **New Tab Next to Current**, click the pencil and press **Cmd+T** (Ctrl+T on Windows/Linux).
+Then give Cmd+T to the extension (recommended, takes 10 seconds). On first install the extension opens `chrome://extensions/shortcuts` for you: under **New Tab Next to Current**, click the pencil and press **Cmd+T** (Ctrl+T on Windows/Linux). Chrome only lets you, not the extension, assign Cmd+T.
 
 ## What it does
 
