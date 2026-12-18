@@ -4,7 +4,9 @@
 
 A tiny Chrome extension: **Cmd+T (Ctrl+T) opens the new tab right after the tab you are on**, instead of at the far end of the tab strip.
 
-![Before and after](store/screenshot-1280x800.png)
+Free, open source, no ads, no tracking: about 40 lines of code that do one thing.
+
+![Demo: without the extension Cmd+T opens the new tab at the far end; with it, right next to your tab](store/demo.gif)
 
 ## Install
 
