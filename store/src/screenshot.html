@@ -4,7 +4,11 @@ body{width:1280px;height:800px;font-family:-apple-system,BlinkMacSystemFont,"Seg
 h1{font-size:46px;font-weight:700;letter-spacing:-0.5px}
 p.sub{font-size:22px;color:#4B5563;margin-top:14px}
 .row{margin-top:64px}
-.foot{margin-top:72px;font-size:18px;color:#6B7280}
+.keys{margin-top:56px;font-size:21px;line-height:40px;color:#374151}
+.k{display:inline-flex;align-items:center;vertical-align:middle;height:38px;padding:0 12px;margin:0 6px 0 0;border-radius:9px;background:#1E1B4B;color:#fff;font-weight:600;font-size:20px}
+.keys .sep{color:#9CA3AF;margin:0 6px}
+.keys code{font-family:ui-monospace,Menlo,monospace;font-size:18px;background:#E5E7F2;padding:3px 8px;border-radius:6px}
+.foot{margin-top:28px;font-size:18px;color:#6B7280}
 .label{font-size:18px;font-weight:600;text-transform:uppercase;letter-spacing:1.5px;color:#6B7280;margin-bottom:14px}
 .label.good{color:#4338CA}
 .strip{display:flex;align-items:flex-end;gap:6px;background:#DDE1EA;border-radius:14px;padding:12px 14px 0;height:70px}
@@ -18,13 +22,14 @@ p.sub{font-size:22px;color:#4B5563;margin-top:14px}
 .note{font-size:18px;color:#6B7280;margin-top:12px}
 .note b{color:#B91C1C}.note.good b{color:#4338CA}
 </style></head><body>
-<h1>Cmd+T opens the new tab right next to yours</h1>
+<h1>New tabs open right next to yours</h1>
 <p class="sub">No more hunting for it at the far end of a crowded tab strip.</p>
 <div class="row"><div class="label">Without the extension</div>
 <div class="strip"><div class="tab"><span class="dot"></span>Docs</div><div class="tab active"><span class="dot"></span>Mail</div><div class="tab"><span class="dot"></span>Calendar</div><div class="tab"><span class="dot"></span>Notes</div><div class="tab"><span class="dot"></span>Music</div><div class="spacer"></div><div class="tab new"><span class="dot"></span>New Tab</div></div>
 <div class="note">You are on <b>Mail</b> and the new tab lands <b>at the very end</b>.</div></div>
 <div class="row"><div class="label good">With New Tab Next to Current</div>
 <div class="strip"><div class="tab"><span class="dot"></span>Docs</div><div class="tab"><span class="dot"></span>Mail</div><div class="tab new"><span class="dot"></span>New Tab</div><div class="tab"><span class="dot"></span>Calendar</div><div class="tab"><span class="dot"></span>Notes</div><div class="tab"><span class="dot"></span>Music</div></div>
-<div class="note good">The new tab opens <b>right after Mail</b>. Works for Cmd/Ctrl+T and the + button.</div></div>
+<div class="note good">The new tab opens <b>right after Mail</b>. Works for Option+T, Cmd/Ctrl+T and the + button.</div></div>
+<div class="keys"><span class="k">Option+T</span>by default<span class="sep">&middot;</span>Prefer <span class="k" style="margin-left:4px;margin-right:2px">Cmd+T</span>? Set it yourself at <code>chrome://extensions/shortcuts</code></div>
 <div class="foot">Free and open source &middot; No data collected &middot; One permission: tabs</div>
 </body></html>

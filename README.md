@@ -2,7 +2,10 @@
 
 # New Tab Next to Current
 
-A tiny Chrome extension: **Cmd+T (Ctrl+T) opens the new tab right after the tab you are on**, instead of at the far end of the tab strip.
+A tiny Chrome extension that **opens new tabs right after the tab you are on**, instead of at the far end of the tab strip.
+
+- **Option+T** (Alt+T on Windows/Linux) by default.
+- **Prefer Cmd+T?** Set it yourself in one step (below). Chrome doesn't let extensions take over Cmd+T, so only you can assign it.
 
 Free, open source, no ads, no tracking: about 70 lines of code that do one thing.
 
@@ -13,23 +16,21 @@ Free, open source, no ads, no tracking: about 70 lines of code that do one thing
 - **Chrome Web Store:** coming soon.
 - **From source:** clone this repo, open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked**, and pick the repo folder.
 
-Then give Cmd+T to the extension (recommended, takes 10 seconds). On first install the extension opens `chrome://extensions/shortcuts` for you: under **New Tab Next to Current**, click the pencil and press **Cmd+T** (Ctrl+T on Windows/Linux). Chrome only lets you, not the extension, assign Cmd+T.
+## Shortcut: Option+T by default, Cmd+T if you set it
 
-## What it does
+- **Option+T** (Alt+T) opens a new tab right after the current one, just like "New tab to the right", and keeps it in the current tab's group. It works as soon as the extension is installed. If another extension already uses Option+T, Chrome leaves it unset; pick a key as below.
+- **To use Cmd+T (Ctrl+T) instead:** on first install the extension opens `chrome://extensions/shortcuts` for you (or open it yourself). Under **New Tab Next to Current**, click the pencil and press **Cmd+T**. Cmd+T then opens new tabs in place and Option+T is freed up. To undo, clear the shortcut on the same page.
+- **If you leave Cmd+T to Chrome,** it still works: Chrome adds the tab at the far end, and the extension moves it next to yours a moment later. The same goes for the **+** button. With more tabs than fit, the tab strip scrolls to the end and back, so the tabs around yours shift in view. Setting Cmd+T yourself avoids that.
+
+## Where new tabs go
 
 | You open a tab with… | Where it goes |
 | --- | --- |
-| Cmd/Ctrl+T, the **+** button, or Option+T (Alt+T) | Right after the tab you were on |
+| Option+T, or Cmd+T once you set it | Created right after the tab you're on |
+| Chrome's own Cmd/Ctrl+T, or the **+** button | Moved right after the tab you were on |
 | …while on the last tab | Stays at the end (already next to you) |
 | …while on a pinned tab | First spot after your pinned tabs |
 | A link, Cmd+Shift+T, "New tab to the right", a new window | Left where Chrome puts it |
-
-### Why give it Cmd+T?
-
-- **With Cmd+T assigned** (steps above), Cmd+T runs the extension instead of Chrome's own command. The tab is created in place, just like "New tab to the right", and joins the current tab's group. The tab strip doesn't move. (The **+** button still goes through Chrome, as below.)
-- **Without it**, Cmd+T and the **+** button belong to Chrome, which adds the tab at the far end; the extension moves it next to yours a moment later. With more tabs than fit, the tab strip scrolls to the end and back, so the tabs around yours shift in view. The extension's own shortcut, **Option+T** (Alt+T), still opens tabs in place.
-
-To undo, clear the shortcut at `chrome://extensions/shortcuts`.
 
 ## Privacy
 
@@ -45,7 +46,7 @@ npm run package   # zip for the Chrome Web Store -> dist/
 npm run assets    # re-render icons and store images with headless Chrome (macOS)
 ```
 
-- `background.js`: opens the tab in place from the shortcut, and moves other new tabs next to yours.
+- `background.js`: opens the tab in place from the shortcut, moves Chrome's new tabs next to yours, and opens the shortcuts page on first install.
 - `placement.js`: decides where a new tab should go (pure functions, unit-tested in `placement.test.js`).
 
 ## License
