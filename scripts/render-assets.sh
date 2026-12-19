@@ -10,6 +10,7 @@ shot() { # source, output, width, height
 }
 shot icons/icon.svg icons/icon128.png 128 128
 shot icons/icon-tight.svg icons/icon48.png 48 48
-shot icons/icon-tight.svg icons/icon16.png 16 16
+shot icons/icon-tight.svg icons/icon32.png 32 32
+shot icons/icon16.svg icons/icon16.png 16 16
 shot store/src/screenshot.html store/screenshot-1280x800.png 1280 800
 shot store/src/promo-small.html store/promo-small-440x280.png 440 280

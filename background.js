@@ -13,11 +13,9 @@ chrome.runtime.onInstalled.addListener(({ reason }) => {
   }
 });
 
-// The extension's own shortcut: Option/Alt+T by default, or Cmd/Ctrl+T once the user assigns it at
-// chrome://extensions/shortcuts (it then replaces Chrome's own). Chrome inserts the tab straight into
-// place, like "New tab to the right", so the tab strip never scrolls to the end and back.
-chrome.commands.onCommand.addListener(async (command, tab) => {
-  if (command !== "open-new-tab-next-to-current") return;
+// Opens a new tab right after `tab`, straight into place like Chrome's "New tab to the right", so the
+// tab strip never scrolls to the end and back.
+async function openTabNextTo(tab) {
   const current = tab ?? (await chrome.tabs.query({ active: true, lastFocusedWindow: true }))[0];
   let created;
   try {
@@ -27,7 +25,7 @@ chrome.commands.onCommand.addListener(async (command, tab) => {
       openerTabId: current.id,
     });
   } catch {
-    // No current tab, or a window that can't hold tabs (popup, app): the shortcut must still open a tab.
+    // No current tab, or a window that can't hold tabs (popup, app): still open a tab.
     await chrome.tabs.create({});
     return;
   }
@@ -35,7 +33,16 @@ chrome.commands.onCommand.addListener(async (command, tab) => {
   if (current.groupId > -1) {
     await chrome.tabs.group({ groupId: current.groupId, tabIds: created.id }).catch(() => {});
   }
+}
+
+// The extension's own shortcut: Option/Alt+T by default, or Cmd/Ctrl+T once the user assigns it at
+// chrome://extensions/shortcuts (it then replaces Chrome's own).
+chrome.commands.onCommand.addListener((command, tab) => {
+  if (command === "open-new-tab-next-to-current") openTabNextTo(tab);
 });
+
+// The toolbar button does the same. Declaring it also keeps Chrome from greying out the pinned icon.
+chrome.action.onClicked.addListener((tab) => openTabNextTo(tab));
 
 // Cmd/Ctrl+T and the + button: Chrome has already added the tab at the end; move it next to yours.
 chrome.tabs.onCreated.addListener(async (created) => {
