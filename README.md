@@ -13,7 +13,7 @@ Free, open source, no ads, no tracking: about 70 lines of code that do one thing
 
 ## Install
 
-- **Chrome Web Store:** coming soon.
+- **Chrome Web Store:** [New Tab Next to Current](https://chromewebstore.google.com/detail/new-tab-next-to-current/ecckhadadhcehnjhnhjojpojendecmji)
 - **From source:** clone this repo, open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked**, and pick the repo folder.
 
 ## Shortcut: Option+T by default, Cmd+T if you set it
